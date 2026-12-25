@@ -1,0 +1,11 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="Broker/Broker.vcxproj" Id="8b0f6c1a-3d52-4e7b-9a41-5c2e7d10a001" />
+  <Project Path="Producer/Producer.vcxproj" Id="8b0f6c1a-3d52-4e7b-9a41-5c2e7d10a002" />
+  <Project Path="Consumer/Consumer.vcxproj" Id="8b0f6c1a-3d52-4e7b-9a41-5c2e7d10a003" />
+  <Project Path="Admin/Admin.vcxproj" Id="8b0f6c1a-3d52-4e7b-9a41-5c2e7d10a004" />
+</Solution>
