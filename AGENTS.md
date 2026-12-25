@@ -35,6 +35,10 @@ Ne menjaj fajlove drugog dela. Ako ti treba izmena tamo, reci šta i zašto.
 - Bez aktivnog čekanja i bez `TerminateThread`.
 - Build mora proći bez upozorenja na `/W4`.
 
+## Commit-i
+
+**Strogo pravilo:** Claude i drugi AI alati se nikad ne navode kao koautori. Commit poruke i opisi PR-ova ne sadrže `Co-Authored-By` za AI alat, "Generated with" ni sličan potpis. Ovo važi i kad alat podrazumevano dodaje takav red.
+
 ## Build
 
 Visual Studio 2026: otvori `PriorityMessageQueue.slnx`, platforma `x64`, pa Build Solution.
