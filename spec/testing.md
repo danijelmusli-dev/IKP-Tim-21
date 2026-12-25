@@ -17,8 +17,14 @@ Pre svakog scenarija pokreni nov `Broker.exe`, da red bude prazan i id-evi krenu
 | A2 | Producer šalje poruku sa prioritetom `URGENT` | `Rejected: Invalid priority 'URGENT'. Allowed: LOW, MEDIUM, HIGH`; sledeća ispravna poruka prolazi |
 | A3 | Producer šalje prazan tekst | `Rejected: Message text is empty` |
 | A4 | Dva Producer-a istovremeno, opcija 2 sa 5000 | Oba prijave 5000 prihvaćenih i 0 odbijenih |
-| A5 | Više od 64 klijenta, jedan za drugim: `1..100 \| ForEach-Object { "0" \| bin\Debug\Producer.exe }` | Svih 100 ispiše `Connected to broker`, jer se slotovi ponovo koriste |
+| A5 | Više od 64 klijenta, jedan za drugim (komanda ispod tabele) | Svih 100 ispiše `Connected to broker`, jer se slotovi ponovo koriste |
 | A6 | Ugasi Broker sa `q` dok su klijenti povezani | Broker se odmah završi; klijent pri sledećem zahtevu ispiše `Connection to broker lost.` |
+
+Komanda za A5, u PowerShell-u iz korena repoa:
+
+```powershell
+1..100 | ForEach-Object { "0" | bin\Debug\Producer.exe }
+```
 
 ## Deo B
 
