@@ -38,11 +38,11 @@ Petlja se prekida kad `recvPacket` ili obrada vrati `false`. Zatim se jednom poz
 
 1. `SetEvent(stopEvent)` budi niti koje čekaju na poruku.
 2. Zatvori listen soket i sačekaj accept nit; posle toga nema novih klijenata.
-3. `shutdown` na svim klijentskim soketima budi niti koje čekaju na `recv`.
+3. Zatvori sve klijentske sokete; `closesocket` budi niti koje čekaju na `recv`.
 4. Sačekaj svaku nit i zatvori njen handle.
 5. `queueDestroy`, `CloseHandle(stopEvent)`, `DeleteCriticalSection`, `WSACleanup`.
 
-**Sinhronizacija.** `slotsLock` štiti polje `socket` u slotu, jer ga nit klijenta zatvara, a glavna nit ga čita pri gašenju. Klijentski soket zatvara samo nit kojoj pripada. Handle niti koristi samo accept nit, a glavna nit tek kad se accept nit završi, pa mu brava ne treba.
+**Sinhronizacija.** `slotsLock` štiti polje `socket` u slotu, jer soket mogu da zatvore i nit klijenta i glavna nit pri gašenju. Ko ga prvi zatvori, upiše `INVALID_SOCKET`, pa se nikad ne zatvara dva puta. Handle niti koristi samo accept nit, a glavna nit tek kad se accept nit završi, pa mu brava ne treba.
 
 ## `Producer.cpp`
 
@@ -78,6 +78,6 @@ Accepted: #1 [HIGH]
 
 **Zašto prioritet proverava Broker?** Tako piše u zadatku, a server ionako ne sme da veruje klijentu.
 
-**Zašto `shutdown`, a ne `closesocket` iz glavne niti?** `shutdown` budi nit koja čeka na `recv`, ali soket ostaje njen. Kad bi ga glavna nit zatvorila, broj soketa bi mogao da dobije neka druga veza dok ga nit klijenta još koristi.
+**Zašto pri gašenju `closesocket`, a ne `shutdown`?** Na Windows-u `shutdown` ne budi nit koja već čeka na `recv`, pa se Broker ne bi ugasio dok je klijent povezan. `closesocket` prekida `recv` greškom 10053. Bezbedno je jer je accept nit već završena, pa isti broj soketa ne može dobiti nova veza.
 
 **Šta ako padne jedan klijent?** `recv` u njegovoj niti vrati 0 ili grešku, nit vrati nepotvrđenu poruku u red i završi se. Ostali klijenti rade dalje.
